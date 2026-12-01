@@ -4,6 +4,61 @@
 #include<ctime>
 #include<string>
 using namespace std;
+string read_arr[100];
+void read_catagory(int c) {
+    string word;
+    int count=0;
+    ifstream read;
+    if (c==1) {
+            read.open("catagory_food.txt");
+        }
+    else if (c==2) {
+            read.open("catagory_animal.txt");
+        }
+    else if (c==3) {
+            read.open("catagory_tran.txt");
+        }
+    else if (c==4) {
+            read.open("catagory_color.txt");
+        }
+    else if (c==5) {
+            read.open("catagory_plants.txt");
+        }
+    if (!read)
+        {
+            cout<<"Cannot open catagory file! ";
+            return;
+        }
+    while(getline(read,word)&&count<100) {
+        if (word.empty()&&word[word.length()-1]=='\r')
+        {
+            word.erase(word.length()-1);
+        }
+        if (word.empty()) {
+            continue;
+        }
+        bool isWord = true;
+        for (int i = 0; i < (int)word.length(); i++) {
+           char ch = word[i];
+        //    if (!((ch >= 'A' && ch <= 'Z')||(ch>='a'&&ch<='z'))) {
+        //         isWord = false;
+        //         break;
+        //     }
+            word[i]-=32;
+        }
+        if (!isWord) {
+            cout<<"Invalid Line skipped \n";
+            continue;
+        }
+        read_arr[count]=word;
+        count++;
+    }
+    //This loop is to check if reading is successful 
+    for (int i = 0; i < count; i++) {
+        cout<<read_arr[i]<<" ";
+    }
+    read.close();
+}
 void random_cat(int c) {
     if (c==1) {
             cout<<"Food catagory has been selected randomly!";
