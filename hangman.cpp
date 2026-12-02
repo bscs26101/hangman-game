@@ -5,6 +5,83 @@
 #include<string>
 using namespace std;
 string read_arr[100];
+void show_underscores(int count,char index[]) {
+    cout<<" ";
+    for (int i = 0; i < count; i++)
+    {
+       if (index[i]!='\0')
+            cout<<index[i]<<" ";
+        else
+            cout<<"_ ";
+    }
+    cout<<endl;
+}
+
+
+
+
+void letter_guess() {
+    int wrong=0,correct=0;
+    char index1[10] {};
+    int alpha_count=0;
+    char word[15];
+    int index=(rand()%100);
+    strcpy(word,read_arr[index].c_str());
+    char repeat[32]={};
+        char alpha;int j=0;
+        for (int i = 0; word[i]!='\0' ; i++) {
+            alpha_count++;
+        }
+    while (true) {
+        bool correct_guess=false;
+        show_underscores(alpha_count,index1);
+        aksam:
+        cout<<"Enter an alphabet to guess = ";
+        cin>>alpha;
+        if (!((alpha>='A'&& alpha<='Z')||(alpha>='a'&& alpha<='z'))) {
+            cout<<"Enter a letter\n";
+                continue;
+        }
+        for (int i = 0;i<j;i++) {
+            if (alpha==repeat[i]) {
+                cout<<"Repeated letter was entered\n";
+                goto aksam;
+            }
+        }
+        repeat[j]=alpha;
+        j++;
+        for (int i = 0; i < alpha_count; i++) {
+            if (alpha==word[i]) {
+                index1[i]=alpha;
+                correct_guess=true;
+            }   
+        }
+        if (correct_guess)
+        {
+            cout<<"Correct Guess!!\n";
+            Sleep(100);
+            correct++;
+        }
+        else {
+        cout<<"Wrong Guess!!\n";
+        Sleep(100);
+        wrong++;
+        }
+        if (correct==alpha_count)
+        {
+            cout<<"You Won";
+            Sleep(200);
+            break;
+        }
+        if (wrong==6)
+        {
+            cout<<"You Lose!!";
+            Sleep(200);
+            break;
+        }    
+    }
+}
+
 void read_catagory(int c) {
     string word;
     int count=0;
