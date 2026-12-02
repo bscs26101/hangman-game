@@ -1,6 +1,7 @@
 #include<iostream>
 #include<fstream>
 #include<Windows.h>
+#define WIN32_LEAN_AND_MEAN
 #include<ctime>
 #include<string>
 using namespace std;
@@ -16,10 +17,6 @@ void show_underscores(int count,char index[]) {
     }
     cout<<endl;
 }
-
-
-
-
 void letter_guess() {
     int wrong=0,correct=0;
     char index1[10] {};
@@ -81,7 +78,6 @@ void letter_guess() {
         }    
     }
 }
-
 void read_catagory(int c) {
     string word;
     int count=0;
@@ -131,9 +127,9 @@ void read_catagory(int c) {
         count++;
     }
     //This loop is to check if reading is successful 
-    for (int i = 0; i < count; i++) {
-        cout<<read_arr[i]<<" ";
-    }
+    // for (int i = 0; i < count; i++) {
+    //     cout<<read_arr[i]<<" ";
+    // }
     read.close();
 }
 void random_cat(int c) {
@@ -224,11 +220,9 @@ void hangman_left_leg() {
     cout<<"--------- "<<endl; 
     cout<<endl;     
 }
-
-
 int main() {
     int catagory;
-    srand(0);
+    srand(time(0));
     int choice;
     Sleep(400);
     cout<<"\n===========================HANGMAN===========================\n";
@@ -243,10 +237,11 @@ int main() {
    Sleep(500);
    while(true){
    cout<<"Enter Your Choice = ";
-   if(!choice) {
-            cout<<"Please Enter a valid number!\n";
-            continue;
-        }
+   cin>>choice;
+//    if(!choice) {
+//             cout<<"Please Enter a valid number!\n";
+//             continue;
+//         }
    if (choice<1||choice>2)
    {
     cout<<"Invalid Input!\n";
@@ -256,8 +251,8 @@ int main() {
    switch (choice)
    {
    case 1:
-    catagory=(rand()%5)+1;
-    random_cat(catagory);
+    // catagory=(rand()%5)+1;
+    // random_cat(catagory);
     break;
    
    case 2:{
@@ -273,22 +268,25 @@ int main() {
     Sleep(500);
     cout<<"5. Plants\n";
     Sleep(500);
-    while(true) {
+    // while(true) {
+    //     cout<<"Enter The catagory number you want to play = ";
+    //     cin>>catagory;
+    //     // if(!catagory) {
+    //     //     cout<<"Please Enter a valid number!\n";
+    //     //     continue;
+    //     // }
+    //     if (catagory<1||catagory>5) {
+    //         Sleep(200);
+    //         cout<<"Invalid Input!\n";
+    //         continue;
+    //     }
+    // }
         cout<<"Enter The catagory number you want to play = ";
-        if(!catagory) {
-            cout<<"Please Enter a valid number!\n";
-            continue;
-        }
-        if (catagory<1||catagory>5) {
-            Sleep(200);
-            cout<<"Invalid Input!\n";
-            continue;
-        }
-    }
+        cin>>catagory;
     read_catagory(catagory);
+    letter_guess();
     break;
    }
     
 }
-   
 }
