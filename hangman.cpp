@@ -6,6 +6,112 @@
 #include<string>
 using namespace std;
 string read_arr[100];
+void hangman_head() {
+    cout<<"   +---+"<<endl;
+    cout<<"   |   |"<<endl;
+    cout<<"   O   |"<<endl;
+    cout<<"       |"<<endl ;
+    cout<<"       |"<<endl;
+    cout<<"       |"<<endl;
+    cout<<"--------- "<<endl; 
+    cout<<"--------- "<<endl; 
+    cout<<endl;     
+}
+void hangman_body() {
+    cout<<"    +---+"<<endl;
+    cout<<"    |   |"<<endl;
+    cout<<"    O   |"<<endl;
+    cout<<"    |   |" <<endl;
+    cout<<"        |"<<endl;
+    cout<<"        |"<<endl;
+    cout<<" --------- "<<endl; 
+    cout<<" --------- "<<endl; 
+    cout<<endl;
+    
+}
+void hangman_right_hand() {
+    cout<<"    +---+"<<endl;
+    cout<<"    |   |"<<endl;
+    cout<<"    O   |"<<endl;
+    cout<<"    |\\  |" <<endl;
+    cout<<"        |"<<endl;
+    cout<<"        |"<<endl;
+    cout<<" --------- "<<endl; 
+    cout<<" --------- "<<endl;      
+    cout<<endl;
+}
+void hangman_left_hand() {
+    cout<<"   +---+ "<<endl;
+    cout<<"   |   |"<<endl;
+    cout<<"   O   |"<<endl;
+    cout<<"  /|\\  |" <<endl;
+    cout<<"   |   |"<<endl;
+    cout<<"       |"<<endl;
+    cout<<"--------- "<<endl; 
+    cout<<"--------- "<<endl;
+    cout<<endl;      
+
+}
+void hangman_right_leg() {
+    cout<<"   +---+"<<endl;
+    cout<<"   |   |"<<endl;
+    cout<<"   O   |"<<endl;
+    cout<<"  /|\\  |" <<endl;
+    cout<<"   |   |"<<endl;
+    cout<<"    \\  |"<<endl;
+    cout<<"--------- "<<endl; 
+    cout<<"--------- "<<endl; 
+    cout<<endl;     
+}
+void hangman_left_leg() {
+    cout<<"   +---+"<<endl;
+    cout<<"   |   |"<<endl;
+    cout<<"   O   |"<<endl;
+    cout<<"  /|\\  |" <<endl;
+    cout<<"   |   |"<<endl;
+    cout<<"  / \\  |"<<endl;
+    cout<<"--------- "<<endl; 
+    cout<<"--------- "<<endl; 
+    cout<<endl;  
+}
+void PrintHangman(int wrong) {
+    if (wrong==1)
+    {
+       hangman_head();
+    }
+    if (wrong==2)
+    {
+       hangman_body();
+    }
+    if (wrong==3)
+    {
+       hangman_right_hand();
+    }
+    if (wrong==4)
+    {
+       hangman_left_hand();
+    }
+    if (wrong==5)
+    {
+       hangman_right_leg();
+    }
+    if (wrong==6)
+    {
+       hangman_left_leg();
+    }
+}
+void check_Win_Lose(int guess,int count) {
+    if (guess==count) {
+        cout<<"You Won!!!";
+        Sleep(200);
+        return;
+    }
+    else {
+        cout<<"You Lose!!!";
+        Sleep(200);
+        return;
+    }
+}
 void show_underscores(int count,char index[]) {
     cout<<" ";
     for (int i = 0; i < count; i++)
@@ -18,7 +124,17 @@ void show_underscores(int count,char index[]) {
     cout<<endl;
 }
 void letter_guess() {
+    int choice1,total=0;
+    cout<<"1.Enter whole word \n";
+   Sleep(400);
+   cout<<"2. Guess letter by letter\n";
+   Sleep(400);
+   cin>>choice1;
+   if(choice1<1 && choice1>2){
+    cout<<"Invalid category";
+   }
     int wrong=0,correct=0;
+    char wword[15];
     char index1[10] {};
     int alpha_count=0;
     char word[15];
@@ -29,6 +145,23 @@ void letter_guess() {
         for (int i = 0; word[i]!='\0' ; i++) {
             alpha_count++;
         }
+    if(choice1==1){
+        show_underscores(alpha_count,index1);
+        cout<<"Enter word "<<endl;
+        cin>>wword;
+        for(int i = 0;i<alpha_count;i++){
+            if(wword[i]==word[i]){
+                total++;
+            }
+        }
+        if(total==alpha_count){
+            cout<<"Whole word is guessed"<<endl;
+        }
+        else{
+            cout<<"Incorrect guess";
+        }
+    } 
+    else{
     while (true) {
         bool correct_guess=false;
         show_underscores(alpha_count,index1);
@@ -53,8 +186,7 @@ void letter_guess() {
                 correct_guess=true;
             }   
         }
-        if (correct_guess)
-        {
+        if (correct_guess) {
             cout<<"Correct Guess!!\n";
             Sleep(100);
             correct++;
@@ -64,19 +196,50 @@ void letter_guess() {
         Sleep(100);
         wrong++;
         }
-        if (correct==alpha_count)
-        {
+        PrintHangman(wrong);
+        if (correct==alpha_count) {
             cout<<"You Won";
             Sleep(200);
             break;
         }
-        if (wrong==6)
-        {
-            cout<<"You Lose!!";
+        if (wrong==6) {
+            cout<<"You Lose!!\n";
+            cout<<word;
             Sleep(200);
             break;
         }    
     }
+}
+}
+bool readInt(int* value) {
+    if (!(cin >> *value)) {
+        cin.clear();
+        cin.ignore(10000, '\n');
+        return false;
+    }
+    return true;
+}
+void random_cat(int c) {
+    if (c==1) {
+            cout<<"Food catagory has been selected randomly!\n";
+            return;
+        }
+    else if (c==2) {
+            cout<<"Animal catagory has been selected randomly!\n";
+            return;
+        }
+    else if (c==3) {
+            cout<<"Transportation catagory has been selected randomly!\n";
+            return;
+        }
+    else if (c==4) {
+            cout<<"colors catagory has been selected randomly!\n";
+            return;
+        }
+    else if (c==5) {
+            cout<<"Plants catagory has been selected randomly!\n";
+            return;
+        }
 }
 void read_catagory(int c) {
     string word;
@@ -113,7 +276,7 @@ void read_catagory(int c) {
         bool isWord = true;
         for (int i = 0; i < (int)word.length(); i++) {
            char ch = word[i];
-        //    if (!((ch >= 'A' && ch <= 'Z')||(ch>='a'&&ch<='z'))) {
+        //    if (!(ch>='A'&&ch<='Z')||(ch>='a'&&ch<='z')) {
         //         isWord = false;
         //         break;
         //     }
@@ -126,99 +289,11 @@ void read_catagory(int c) {
         read_arr[count]=word;
         count++;
     }
-    //This loop is to check if reading is successful 
+    // This loop is to check if reading is successful 
     // for (int i = 0; i < count; i++) {
     //     cout<<read_arr[i]<<" ";
     // }
-    read.close();
-}
-void random_cat(int c) {
-    if (c==1) {
-            cout<<"Food catagory has been selected randomly!";
-            return;
-        }
-    else if (c==2) {
-            cout<<"Animal catagory has been selected randomly!";
-            return;
-        }
-    else if (c==3) {
-            cout<<"Transportation catagory has been selected randomly!";
-            return;
-        }
-    else if (c==4) {
-            cout<<"colors catagory has been selected randomly!";
-            return;
-        }
-    else if (c==5) {
-            cout<<"Plants catagory has been selected randomly!";
-            return;
-        }
-}
-void hangman_head() {
-    cout<<"   +---+"<<endl;
-    cout<<"   |   |"<<endl;
-    cout<<"   O   |"<<endl;
-    cout<<"       |"<<endl ;
-    cout<<"       |"<<endl;
-    cout<<"       |"<<endl;
-    cout<<"--------- "<<endl; 
-    cout<<"--------- "<<endl; 
-    cout<<endl;     
-}
-void hangman_body() {
-     cout<<"    +---+"<<endl;
-    cout<<"    |   |"<<endl;
-    cout<<"    O   |"<<endl;
-    cout<<"    |   |" <<endl;
-    cout<<"        |"<<endl;
-    cout<<"        |"<<endl;
-    cout<<" --------- "<<endl; 
-    cout<<" --------- "<<endl; 
-    cout<<endl;     
-}
-void hangman_right_hand() {
-     cout<<"    +---+"<<endl;
-    cout<<"    |   |"<<endl;
-    cout<<"    O   |"<<endl;
-    cout<<"    |\\  |" <<endl;
-    cout<<"        |"<<endl;
-    cout<<"        |"<<endl;
-    cout<<" --------- "<<endl; 
-    cout<<" --------- "<<endl;      
-    cout<<endl;
-}
-void hangman_left_hand() {
- cout<<"   +---+ "<<endl;
-    cout<<"   |   |"<<endl;
-    cout<<"   O   |"<<endl;
-    cout<<"  /|\\  |" <<endl;
-    cout<<"   |   |"<<endl;
-    cout<<"       |"<<endl;
-    cout<<"--------- "<<endl; 
-    cout<<"--------- "<<endl;
-    cout<<endl;      
-}
-void hangman_right_leg() {
- cout<<"   +---+"<<endl;
-    cout<<"   |   |"<<endl;
-    cout<<"   O   |"<<endl;
-    cout<<"  /|\\  |" <<endl;
-    cout<<"   |   |"<<endl;
-    cout<<"    \\  |"<<endl;
-    cout<<"--------- "<<endl; 
-    cout<<"--------- "<<endl; 
-    cout<<endl;     
-}
-void hangman_left_leg() {
- cout<<"   +---+"<<endl;
-    cout<<"   |   |"<<endl;
-    cout<<"   O   |"<<endl;
-    cout<<"  /|\\  |" <<endl;
-    cout<<"   |   |"<<endl;
-    cout<<"  / \\  |"<<endl;
-    cout<<"--------- "<<endl; 
-    cout<<"--------- "<<endl; 
-    cout<<endl;     
+    // read.close();
 }
 int main() {
     int catagory;
@@ -251,8 +326,11 @@ int main() {
    switch (choice)
    {
    case 1:
-    // catagory=(rand()%5)+1;
-    // random_cat(catagory);
+    catagory=(rand()%5)+1;
+    random_cat(catagory);
+    read_catagory(catagory);
+    letter_guess();
+
     break;
    
    case 2:{
