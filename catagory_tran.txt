@@ -1,4 +1,3 @@
-car bus train plane ship bike van truck boat taxi tram ferry yacht jet subway scooter rickshaw canoe kayak blimp glider balloon trolley wagon cart sled coaster rover shuttle zeppelin tugboat cruiser schooner frigate submarine hovercraft gondola rickshaw motorboat sailboat seaplane dirigible monorail caboose locomotive tank car flatbed gondola boxcar hopper tanker minibus coach jeep suv pickup coupe sedan limo hatchback convertible roadster stationwagon minicar moped trike unicycle segway skateboards rollerblades sleds toboggan snowcat snowmobile tractor bulldozer excavator crane forklift backhoe dump truck cement mixer tow truck ambulance fire truck police car patrol car hearse armored car golf cart streetcar cable carcar
 bus
 train
 plane

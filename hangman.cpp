@@ -1,11 +1,26 @@
-#include<iostream>
-#include<fstream>
-#include<Windows.h>
+#include <iostream>
+#include <fstream>
+#include <Windows.h>
 #define WIN32_LEAN_AND_MEAN
-#include<ctime>
-#include<string>
+#include <ctime>
+#include <cstring>
+#include <string>
+#include <cstdlib>
 using namespace std;
 string read_arr[100];
+int word_count=0;
+bool readInt(int* value);
+void hangman_nothing() {
+    cout<<"   +---+"<<endl;
+    cout<<"   |   |"<<endl;
+    cout<<"       |"<<endl;
+    cout<<"       |"<<endl;
+    cout<<"       |"<<endl;
+    cout<<"       |"<<endl;
+    cout<<"--------- "<<endl;
+    cout<<"--------- "<<endl;
+    cout<<endl;
+}
 void hangman_head() {
     cout<<"   +---+"<<endl;
     cout<<"   |   |"<<endl;
@@ -75,6 +90,10 @@ void hangman_left_leg() {
     cout<<endl;  
 }
 void PrintHangman(int wrong) {
+    if (wrong==0)
+    {
+       hangman_nothing();
+    }
     if (wrong==1)
     {
        hangman_head();
@@ -124,41 +143,56 @@ void show_underscores(int count,char index[]) {
     cout<<endl;
 }
 void letter_guess() {
-    int choice1,total=0;
-    cout<<"1.Enter whole word \n";
-   Sleep(400);
-   cout<<"2. Guess letter by letter\n";
-   Sleep(400);
-   cin>>choice1;
-   if(choice1<1 && choice1>2){
-    cout<<"Invalid category";
-   }
+        int choice1,total=0;
+    while(true){
+        cout<<"1.Enter whole word \n";
+        Sleep(400);
+        cout<<"2. Guess letter by letter\n";
+        Sleep(400);
+        if(!readInt(&choice1)||choice1<1||choice1>2){
+            cout<<"Invalid choice\n";
+            continue;
+        }
+        break;
+    }
     int wrong=0,correct=0;
     char wword[15];
-    char index1[10] {};
+    char index1[15] {};
     int alpha_count=0;
     char word[15];
-    int index=(rand()%100);
-    strcpy(word,read_arr[index].c_str());
     char repeat[32]={};
-        char alpha;int j=0;
-        for (int i = 0; word[i]!='\0' ; i++) {
-            alpha_count++;
-        }
-    if(choice1==1){
+    char alpha;int j=0;
+        // for (int i = 0; word[i]!='\0' ; i++) {
+        //     alpha_count++;
+        // }
+    int index = rand() % word_count;
+    strcpy(word, read_arr[index].c_str());
+    alpha_count = strlen(word);
+    if(choice1==1) {
         show_underscores(alpha_count,index1);
         cout<<"Enter word "<<endl;
         cin>>wword;
-        for(int i = 0;i<alpha_count;i++){
+        for(int i = 0;i<alpha_count;i++) {
+            if(wword[i]>='a'&&wword[i]<='z'){
+                wword[i]-=32;
+            }
             if(wword[i]==word[i]){
                 total++;
             }
         }
-        if(total==alpha_count){
-            cout<<"Whole word is guessed"<<endl;
+        if(total==alpha_count) {
+            cout<<"Whole word is guessed!"<<endl;
+            return;
         }
-        else{
+        else {
             cout<<"Incorrect guess";
+            wrong+=2;
+            if (wrong==6) {
+            cout<<"You Lose!!\n";
+            cout<<word;
+            Sleep(200);
+            return;
+        }    
         }
     } 
     else{
@@ -171,6 +205,9 @@ void letter_guess() {
         if (!((alpha>='A'&& alpha<='Z')||(alpha>='a'&& alpha<='z'))) {
             cout<<"Enter a letter\n";
                 continue;
+        }
+        if (alpha>='a'&&alpha<='z') {
+            alpha-=32;
         }
         for (int i = 0;i<j;i++) {
             if (alpha==repeat[i]) {
@@ -266,10 +303,9 @@ void read_catagory(int c) {
             return;
         }
     while(getline(read,word)&&count<100) {
-        if (word.empty()&&word[word.length()-1]=='\r')
-        {
-            word.erase(word.length()-1);
-        }
+        if (!word.empty() && word[word.length() - 1] == '\r') {
+            word.erase(word.length() - 1);
+        }   
         if (word.empty()) {
             continue;
         }
@@ -280,7 +316,9 @@ void read_catagory(int c) {
         //         isWord = false;
         //         break;
         //     }
-            word[i]-=32;
+            if (word[i] >= 'a' && word[i] <= 'z') {
+                word[i] -= 32;
+            }
         }
         if (!isWord) {
             cout<<"Invalid Line skipped \n";
@@ -293,7 +331,8 @@ void read_catagory(int c) {
     // for (int i = 0; i < count; i++) {
     //     cout<<read_arr[i]<<" ";
     // }
-    // read.close();
+    word_count=count;
+    read.close();
 }
 int main() {
     int catagory;
@@ -312,13 +351,11 @@ int main() {
    Sleep(500);
    while(true){
    cout<<"Enter Your Choice = ";
-   cin>>choice;
 //    if(!choice) {
 //             cout<<"Please Enter a valid number!\n";
 //             continue;
 //         }
-   if (choice<1||choice>2)
-   {
+   if (!readInt(&catagory)||catagory<1||catagory>5) {
     cout<<"Invalid Input!\n";
     continue;
    }
@@ -329,8 +366,11 @@ int main() {
     catagory=(rand()%5)+1;
     random_cat(catagory);
     read_catagory(catagory);
+    if (word_count==0) {
+        cout<<"No words found!\n";
+        break;
+    }
     letter_guess();
-
     break;
    
    case 2:{
@@ -346,25 +386,22 @@ int main() {
     Sleep(500);
     cout<<"5. Plants\n";
     Sleep(500);
-    // while(true) {
-    //     cout<<"Enter The catagory number you want to play = ";
-    //     cin>>catagory;
-    //     // if(!catagory) {
-    //     //     cout<<"Please Enter a valid number!\n";
-    //     //     continue;
-    //     // }
-    //     if (catagory<1||catagory>5) {
-    //         Sleep(200);
-    //         cout<<"Invalid Input!\n";
-    //         continue;
-    //     }
-    // }
-        cout<<"Enter The catagory number you want to play = ";
-        cin>>catagory;
+    while(true) {
+            cout<<"Enter The catagory number you want to play = ";
+            if (!readInt(&choice) || choice < 1 || choice > 2) {
+                cout << "Invalid Input!\n";
+                    continue;
+                }
+            }
+            break;
+        }
     read_catagory(catagory);
+    if (word_count==0) {
+        cout<<"No words found!\n";
+        break;
+    }
     letter_guess();
     break;
-   }
-    
+   }  
 }
 }
