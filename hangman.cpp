@@ -401,6 +401,6 @@ int main() {
         break;
     }
     letter_guess();
-    break;
+    break;}
    }  
 }
