@@ -389,9 +389,9 @@ int main() {
     while(true) {
             cout<<"Enter The catagory number you want to play = ";
             if (!readInt(&choice) || choice < 1 || choice > 2) {
-                cout << "Invalid Input!\n";
-                    continue;
-                }
+                cout<<"Invalid Input!\n";
+                Sleep(200);
+                continue;
             }
             break;
         }
@@ -403,5 +403,4 @@ int main() {
     letter_guess();
     break;
    }  
-}
 }
