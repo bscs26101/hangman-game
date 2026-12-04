@@ -355,7 +355,7 @@ int main() {
 //             cout<<"Please Enter a valid number!\n";
 //             continue;
 //         }
-   if (!readInt(&catagory)||catagory<1||catagory>5) {
+   if (!readInt(&choice) || choice < 1 || choice > 2) {
     cout<<"Invalid Input!\n";
     continue;
    }
@@ -388,7 +388,7 @@ int main() {
     Sleep(500);
     while(true) {
             cout<<"Enter The catagory number you want to play = ";
-            if (!readInt(&choice) || choice < 1 || choice > 2) {
+            if (!readInt(&catagory)||catagory<1||catagory>5) {
                 cout<<"Invalid Input!\n";
                 Sleep(200);
                 continue;
@@ -401,6 +401,7 @@ int main() {
         break;
     }
     letter_guess();
-    break;}
+    break;
+    }
    }  
 }
