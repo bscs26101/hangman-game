@@ -1,11 +1,13 @@
 #include <iostream>
 #include <fstream>
-#include <Windows.h>
 #define WIN32_LEAN_AND_MEAN
+#include <Windows.h>
 #include <ctime>
 #include <cstring>
 #include <string>
 #include <cstdlib>
+#include<cctype>
+#include<conio.h>
 using namespace std;
 string read_arr[100];
 int word_count=0;
@@ -119,134 +121,173 @@ void PrintHangman(int wrong) {
        hangman_left_leg();
     }
 }
-void check_Win_Lose(int guess,int count) {
-    if (guess==count) {
-        cout<<"You Won!!!";
-        Sleep(200);
-        return;
+string SecretWord() {
+     string word {};
+     while(1) {
+     cout<<"\nEnter Secret Word (Hide from your friend):";
+    while (true) {
+        char ch = getch();
+        if (ch == '\r') {
+            break;
+        }
+        if (ch==0||ch==224) {
+            getch();
+            continue;
+        }
+        if (ch == 8) {
+            if (!word.empty()) {
+                word.pop_back();
+                cout << "\b \b";
+            }
+            continue;
+        }
+        word += ch;
+        cout << "*";
     }
-    else {
-        cout<<"You Lose!!!";
-        Sleep(200);
-        return;
+    if (!word.empty())
+        break;
+    cout<<"\nWord must contain at least one character!\n";    
     }
+    return word;
 }
-void show_underscores(int count,char index[]) {
-    cout<<" ";
-    for (int i = 0; i < count; i++)
-    {
-       if (index[i]!='\0')
-            cout<<index[i]<<" ";
-        else
-            cout<<"_ ";
-    }
-    cout<<endl;
-}
-void letter_guess() {
-        int choice1,total=0;
-    while(true){
-        cout<<"1.Enter whole word \n";
-        Sleep(400);
-        cout<<"2. Guess letter by letter\n";
-        Sleep(400);
-        if(!readInt(&choice1)||choice1<1||choice1>2){
-            cout<<"Invalid choice\n";
+void SecretWordGuess(string raw) {
+    string word = "";
+    for (int i = 0; i < (int)raw.length(); i++)
+        if (isalpha((unsigned char)raw[i]))
+            word += (char)toupper((unsigned char)raw[i]);
+    int n = word.length();
+    string shown(n, '_');
+    string used = "", wrongLetters = "";
+    int wrong = 0;
+    int choice;
+    while (true) {
+        cout << "\n1. Guess letter by letter\n2. Guess whole word\n";
+        if (!readInt(&choice) || choice < 1 || choice > 2) {
+            cout << "Invalid choice\n";
             continue;
         }
         break;
     }
-    int wrong=0,correct=0;
-    char wword[15];
-    char index1[15] {};
-    int alpha_count=0;
-    char word[15];
-    char repeat[32]={};
-    char alpha;int j=0;
-        // for (int i = 0; word[i]!='\0' ; i++) {
-        //     alpha_count++;
-        // }
-    int index = rand() % word_count;
-    strcpy(word, read_arr[index].c_str());
-    alpha_count = strlen(word);
-    if(choice1==1) {
-        show_underscores(alpha_count,index1);
-        cout<<"Enter word "<<endl;
-        cin>>wword;
-        for(int i = 0;i<alpha_count;i++) {
-            if(wword[i]>='a'&&wword[i]<='z'){
-                wword[i]-=32;
-            }
-            if(wword[i]==word[i]){
-                total++;
-            }
-        }
-        if(total==alpha_count) {
-            cout<<"Whole word is guessed!"<<endl;
-            return;
-        }
-        else {
-            cout<<"Incorrect guess";
-            wrong+=2;
-            if (wrong==6) {
-            cout<<"You Lose!!\n";
-            cout<<word;
-            Sleep(200);
-            return;
-        }    
-        }
-    } 
-    else{
+    PrintHangman(0);
     while (true) {
-        bool correct_guess=false;
-        show_underscores(alpha_count,index1);
-        aksam:
-        cout<<"Enter an alphabet to guess = ";
-        cin>>alpha;
-        if (!((alpha>='A'&& alpha<='Z')||(alpha>='a'&& alpha<='z'))) {
-            cout<<"Enter a letter\n";
+        cout << " ";
+        for (int i = 0; i < n; i++) cout << shown[i] << " ";
+        cout << endl;
+        cout << "Wrong letters: " << wrongLetters << endl;
+        if (choice == 1) {
+            cout << "Enter ONE letter = ";
+            string s;
+            cin >> s;
+            if (s.length() != 1 || !isalpha((unsigned char)s[0])) {
+                cout << "Enter exactly one letter!\n";
                 continue;
-        }
-        if (alpha>='a'&&alpha<='z') {
-            alpha-=32;
-        }
-        for (int i = 0;i<j;i++) {
-            if (alpha==repeat[i]) {
-                cout<<"Repeated letter was entered\n";
-                goto aksam;
+            }
+            char ch = (char)toupper((unsigned char)s[0]);
+            if (used.find(ch) != string::npos) {
+                cout << "Repeated letter!\n";
+                continue;
+            }
+            used += ch;
+            bool hit = false;
+            for (int i = 0; i < n; i++)
+                if (word[i] == ch) { 
+                    shown[i] = ch; hit = true; 
+                }
+            if (hit) cout << "Correct Guess!!\n";
+            else {
+                cout << "Wrong Guess!!\n";
+                wrong++;
+                wrongLetters += ch;
+                wrongLetters += ' ';
             }
         }
-        repeat[j]=alpha;
-        j++;
-        for (int i = 0; i < alpha_count; i++) {
-            if (alpha==word[i]) {
-                index1[i]=alpha;
-                correct_guess=true;
-            }   
-        }
-        if (correct_guess) {
-            cout<<"Correct Guess!!\n";
-            Sleep(100);
-            correct++;
-        }
         else {
-        cout<<"Wrong Guess!!\n";
-        Sleep(100);
-        wrong++;
+            cout << "Enter whole word = ";
+            string s;
+            cin >> s;
+            for (int i = 0; i < (int)s.length(); i++)
+                s[i] = (char)toupper((unsigned char)s[i]);
+            if (s == word) shown = word;
+            else {
+                cout << "Incorrect word! (-2)\n";
+                wrong += 2;
+                if (wrong > 6) wrong = 6;
+            }
         }
         PrintHangman(wrong);
-        if (correct==alpha_count) {
-            cout<<"You Won";
-            Sleep(200);
-            break;
-        }
-        if (wrong==6) {
-            cout<<"You Lose!!\n";
-            cout<<word;
-            Sleep(200);
-            break;
-        }    
+        if (shown == word) { cout << "You Won!!!\n"; break; }
+        if (wrong >= 6) { cout << "You Lose!!! Word was: " << word << endl; break; }
     }
 }
+void letter_guess() {
+    string raw = read_arr[rand() % word_count];
+    string word = "";
+    for (int i = 0; i < (int)raw.length(); i++)
+        if (isalpha((unsigned char)raw[i]))
+            word += (char)toupper((unsigned char)raw[i]);
+    int n = word.length();
+    string shown(n, '_');
+    string used = "", wrongLetters = "";
+    int wrong = 0;
+    int choice;
+    while (true) {
+        cout << "1. Guess letter by letter\n2. Guess whole word\n";
+        if (!readInt(&choice) || choice < 1 || choice > 2) {
+            cout << "Invalid choice\n";
+            continue;
+        }
+        break;
+    }
+    PrintHangman(0);
+    while (true) {
+        cout << " ";
+        for (int i = 0; i < n; i++) cout << shown[i] << " ";
+        cout << endl;
+        cout << "Wrong letters: " << wrongLetters << endl;
+        if (choice == 1) {
+            cout << "Enter ONE letter = ";
+            string s;
+            cin >> s;
+            if (s.length() != 1 || !isalpha((unsigned char)s[0])) {
+                cout << "Enter exactly one letter!\n";
+                continue;
+            }
+            char ch = (char)toupper((unsigned char)s[0]);
+            if (used.find(ch) != string::npos) {
+                cout << "Repeated letter!\n";
+                continue;
+            }
+            used += ch;
+            bool hit = false;
+            for (int i = 0; i < n; i++)
+                if (word[i] == ch) { 
+                    shown[i] = ch; hit = true; 
+                }
+            if (hit) cout << "Correct Guess!!\n";
+            else {
+                cout << "Wrong Guess!!\n";
+                wrong++;
+                wrongLetters += ch;
+                wrongLetters += ' ';
+            }
+        }
+        else {
+            cout << "Enter whole word = ";
+            string s;
+            cin >> s;
+            for (int i = 0; i < (int)s.length(); i++)
+                s[i] = (char)toupper((unsigned char)s[i]);
+            if (s == word) shown = word;
+            else {
+                cout << "Incorrect word! (-2)\n";
+                wrong += 2;
+                if (wrong > 6) wrong = 6;
+            }
+        }
+        PrintHangman(wrong);
+        if (shown == word) { cout << "You Won!!!\n"; break; }
+        if (wrong >= 6) { cout << "You Lose!!! Word was: " << word << endl; break; }
+    }
 }
 bool readInt(int* value) {
     if (!(cin >> *value)) {
@@ -254,6 +295,7 @@ bool readInt(int* value) {
         cin.ignore(10000, '\n');
         return false;
     }
+    cin.ignore(10000, '\n');
     return true;
 }
 void random_cat(int c) {
@@ -312,10 +354,10 @@ void read_catagory(int c) {
         bool isWord = true;
         for (int i = 0; i < (int)word.length(); i++) {
            char ch = word[i];
-        //    if (!(ch>='A'&&ch<='Z')||(ch>='a'&&ch<='z')) {
-        //         isWord = false;
-        //         break;
-        //     }
+           if (!((ch>='A'&&ch<='Z')||(ch>='a'&&ch<='z'))) {
+                isWord = false;
+                break;
+            }
             if (word[i] >= 'a' && word[i] <= 'z') {
                 word[i] -= 32;
             }
@@ -344,18 +386,16 @@ int main() {
     hangman_left_leg();
     Sleep(400);
    cout<<"=============================MENU=============================\n";
-   Sleep(500);
+   Sleep(400);
    cout<<"1. Play game with random catagory\n";
-   Sleep(500);
+   Sleep(400);
    cout<<"2. Choose a catagory and play\n";
-   Sleep(500);
+   Sleep(400);
+   cout<<"3. Play with your friend\n";
+   Sleep(400);
    while(true){
    cout<<"Enter Your Choice = ";
-//    if(!choice) {
-//             cout<<"Please Enter a valid number!\n";
-//             continue;
-//         }
-   if (!readInt(&choice) || choice < 1 || choice > 2) {
+   if (!readInt(&choice) || choice < 1 || choice > 3) {
     cout<<"Invalid Input!\n";
     continue;
    }
@@ -372,7 +412,6 @@ int main() {
     }
     letter_guess();
     break;
-   
    case 2:{
     cout<<"===========================Catagories===========================\n";
     Sleep(500);
@@ -402,6 +441,11 @@ int main() {
     }
     letter_guess();
     break;
+    }
+    case 3: {
+        string secret=SecretWord();
+        SecretWordGuess(secret);
+        break;
     }
    }  
 }

@@ -83,7 +83,7 @@ squid
 clam 
 snail
 worm 
-ant 
+ant
 bee 
 wasp 
 fly
