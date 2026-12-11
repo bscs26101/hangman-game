@@ -150,6 +150,26 @@ string SecretWord() {
     }
     return word;
 }
+bool hintGame(string &show,string word, int length){
+    int a = 0;
+    int num;
+    int index[8]={};
+     for(int i=0;i<length;i++){
+          if(show[i]=='_'){
+             index[a]=i;
+             a++;
+          }
+     }
+     if(a==1){
+       // cout<<"No hint at this moment!!"<<endl;
+        return false;
+     }
+     else{
+        num = index[rand()%a];
+        show[num]=word[num];
+        return true;
+     } 
+}
 void SecretWordGuess(string raw) {
     string word = "";
     for (int i = 0; i < (int)raw.length(); i++)
@@ -175,10 +195,27 @@ void SecretWordGuess(string raw) {
         cout << endl;
         cout << "Wrong letters: " << wrongLetters << endl;
         if (choice == 1) {
+            secret:
             cout << "Enter ONE letter = ";
             string s;
             cin >> s;
-            if (s.length() != 1 || !isalpha((unsigned char)s[0])) {
+             if(s=="?") {
+                 if(wrong>=5){
+                    cout<<"No hint after 5 wrong!!!"<<endl;
+                    goto secret;
+                }
+                if(hintGame(shown,word,n)){
+                    wrong++;
+                    PrintHangman(wrong);
+                    continue;
+                }
+                else{
+                 cout<<"No hint at this moment"<<endl;
+                 goto secret;
+                }
+            }
+            
+          else if (s.length() != 1 || !isalpha((unsigned char)s[0])) {
                 cout << "Enter exactly one letter!\n";
                 continue;
             }
@@ -245,9 +282,25 @@ void letter_guess() {
         cout << endl;
         cout << "Wrong letters: " << wrongLetters << endl;
         if (choice == 1) {
+            abc:
             cout << "Enter ONE letter = ";
             string s;
             cin >> s;
+             if(s=="?") {
+                 if(wrong>=5){
+                    cout<<"No hint after 5 wrong!!!"<<endl;
+                    goto abc;
+                }
+                if(hintGame(shown,word,n)){
+                    wrong++;
+                    PrintHangman(wrong);
+                    continue;
+                }
+                else{
+                 cout<<"No hint at this moment"<<endl;
+                 goto abc;
+                }
+            }
             if (s.length() != 1 || !isalpha((unsigned char)s[0])) {
                 cout << "Enter exactly one letter!\n";
                 continue;
@@ -289,6 +342,7 @@ void letter_guess() {
         if (wrong >= 6) { cout << "You Lose!!! Word was: " << word << endl; break; }
     }
 }
+
 bool readInt(int* value) {
     if (!(cin >> *value)) {
         cin.clear();
