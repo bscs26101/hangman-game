@@ -3,7 +3,6 @@
 #define WIN32_LEAN_AND_MEAN
 #include <Windows.h>
 #include <ctime>
-#include <cstring>
 #include <string>
 #include <cstdlib>
 #include<cctype>
@@ -15,6 +14,48 @@ int win=0;
 int streak=0;
 int word_count=0;
 int score[10] {};
+void saveGame() {
+    ofstream write("saveFile.txt");
+    write<<played<<endl;
+    write<<win<<endl;
+    write<<streak<<endl;
+    for (int i = 0; i < 5; i++)
+    {
+        write<<score[i]<<endl;
+    }
+}
+void ShowStats() {
+    ifstream read("saveFile.txt");
+    if (!read)
+    {
+        cout<<"\nPlay at least one game before checking the scores!\n";
+        Sleep(300);
+        return;
+    }
+    read>>played;
+    read>>win;
+    read>>streak;
+    for (int i = 0; i < win; i++)
+    {
+        read>>score[i];   
+    }
+    system("cls");
+    cout<<"\n===========================STATS===========================\n";
+    cout<<"Games Played : "<<played<<endl;
+    cout<<"Games Won : "<<win<<endl;
+    cout<<"Best Streak : "<<streak<<endl;
+    cout<<"===========================Score Board===========================\n";
+    for (int i = 0; i < 4; i++) {
+        for (int j = 0; j < 4; j++) {
+            if (score[j]<score[j+1]) {
+                swap(score[j],score[j+1]);
+            }
+        }
+    }
+    for (int i = 0; i < win; i++) {   
+       cout<<score[i]<<endl; 
+    }
+}
 bool readInt(int* value);
 void hangman_nothing() {
     cout<<"   +---+"<<endl;
@@ -257,7 +298,7 @@ void SecretWordGuess(string raw) {
         PrintHangman(wrong);
         if (shown == word) {
             cout << "You Won!!!\n";
-            score[win]=(10*n)+(20*6-wrong);
+            score[win]=(10*n)+(20*(6-wrong));
             played++;
             streak++;
             win++;
@@ -270,6 +311,7 @@ void SecretWordGuess(string raw) {
             break; 
         }
     }
+    saveGame();
     return;
 }
 void letter_guess() {
@@ -372,6 +414,7 @@ void letter_guess() {
             break;  
         }
     }
+    saveGame();
     return;
 }
 bool readInt(int* value) {
@@ -461,7 +504,6 @@ void read_catagory(int c) {
     word_count=count;
     read.close();
 }
-
 int main() {
     hijab:
     int catagory;
@@ -480,9 +522,11 @@ int main() {
    Sleep(400);
    cout<<"3. Play with your friend\n";
    Sleep(400);
+   cout<<"4. Show Stats\n";
+   Sleep(400); 
    while(true){
    cout<<"Enter Your Choice = ";
-   if (!readInt(&choice) || choice < 1 || choice > 3) {
+   if (!readInt(&choice) || choice < 1 || choice > 4) {
     cout<<"Invalid Input!\n";
     continue;
    }
@@ -606,6 +650,36 @@ int main() {
                 goto hijab;
             }    
         }
+        break;
+    }
+    case 4: {
+        ShowStats();
+        Sleep(500);
+        cout<<"\nPress any key to continue\n";
+        getch();
+    // system("cls");
+    char again;
+    cout<<"Do you want play our cool game again? (Y/N): ";
+    cin>>again;
+    if (again=='Y'||again=='y')
+    {
+       goto hijab; 
+    }
+    else if (again=='N'||again=='n')
+    {
+        cout<<"Think again Do u really wanna quit? (Y/N)";
+        cin>>again;
+        if (again=='Y'||again=='y')
+        {
+            cout<<"BYE!!!!";
+            Sleep(400);
+            exit;
+        }
+        else if (again=='N'||again=='n')
+        {
+            goto hijab;
+        }    
+    }
         break;
     }
    }  
