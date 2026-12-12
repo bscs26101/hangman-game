@@ -504,6 +504,76 @@ void read_catagory(int c) {
     word_count=count;
     read.close();
 }
+void computer_guess(string raw) {
+    string secret = "";
+    for (int i = 0; i < (int)raw.length(); i++) {
+        char c = raw[i];
+        if (c >= 'a' && c <= 'z') c -= 32;
+        if (c >= 'A' && c <= 'Z') secret += c;
+    }
+    int n = secret.length();
+    if (n == 0) { cout << "Word has no letters!\n"; return; }
+    string cand[100];
+    int cand_count = 0;
+    for (int i = 0; i < word_count; i++)
+        if ((int)read_arr[i].length() == n)
+            cand[cand_count++] = read_arr[i];
+    string shown = "";
+    for (int i = 0; i < n; i++) shown += '_';
+    bool guessed[26] = {};
+    int wrong = 0;
+    PrintHangman(0);
+    while (true) {
+        cout << "\nWords still possible: " << cand_count << endl;
+        if (cand_count == 0) {
+            cout << "Your word is not in my list!\n";
+            break;
+        }
+        int freq[26] = {};
+        for (int i = 0; i < cand_count; i++) {
+            bool seen[26] = {};
+            for (int j = 0; j < n; j++) {
+                int k = cand[i][j] - 'A';
+                if (!seen[k]) { seen[k] = true; freq[k]++; }
+            }
+        }
+        int best = -1;
+        for (int k = 0; k < 26; k++)
+            if (!guessed[k] && freq[k] > 0 && (best == -1 || freq[k] > freq[best]))
+                best = k;      
+        if (best == -1) break;
+
+        char ch = (char)('A' + best);
+        guessed[best] = true;
+        cout << "Computer guesses: " << ch << endl;
+        bool hit = false;
+        for (int i = 0; i < n; i++)
+            if (secret[i] == ch) { shown[i] = ch; hit = true; }
+        if (hit) cout << "Correct!\n";
+        else { cout << "Wrong!\n"; wrong++; }
+        int keep = 0;
+        for (int i = 0; i < cand_count; i++) {
+            bool ok = true;
+            for (int j = 0; j < n; j++) {
+                if (shown[j] != '_') {
+                    if (cand[i][j] != shown[j]) ok = false;
+                }
+                else if (guessed[cand[i][j] - 'A']) ok = false;
+            }
+            if (ok) cand[keep++] = cand[i];
+        }
+        cand_count = keep;
+
+        PrintHangman(wrong);
+        cout << " ";
+        for (int i = 0; i < n; i++) cout << shown[i] << " ";
+        Sleep(800);
+        cout << endl;
+        if (shown == secret) { cout << "Computer won!!!\n"; break; }
+        if (wrong >= 6) { cout << "Computer lost! Word was: " << secret << endl; break; }
+    }
+}
+
 int main() {
     hijab:
     int catagory;
@@ -523,10 +593,12 @@ int main() {
    cout<<"3. Play with your friend\n";
    Sleep(400);
    cout<<"4. Show Stats\n";
+   Sleep(400);
+   cout<<"5. Computer Guesser\n";
    Sleep(400); 
    while(true){
    cout<<"Enter Your Choice = ";
-   if (!readInt(&choice) || choice < 1 || choice > 4) {
+   if (!readInt(&choice) || choice < 1 || choice > 5) {
     cout<<"Invalid Input!\n";
     continue;
    }
@@ -657,7 +729,6 @@ int main() {
         Sleep(500);
         cout<<"\nPress any key to continue\n";
         getch();
-    // system("cls");
     char again;
     cout<<"Do you want play our cool game again? (Y/N): ";
     cin>>again;
@@ -682,5 +753,58 @@ int main() {
     }
         break;
     }
+        case 5: {
+    cout << "1.Food \n2.Animals \n3.Transportation \n4.Color \n5.Plants\n";
+    while (true) {
+        cout << "Choose category = ";
+        if (!readInt(&catagory) || catagory < 1 || catagory > 5) {
+            cout << "Invalid Input!\n";
+            continue;
+        }
+        break;
+    }
+    read_catagory(catagory);
+    if (word_count == 0) {
+         cout << "No words found!\n"; break; 
+        }
+
+    int pick;
+    while (true) {
+        cout << "1. Program picks the word\n2. I type my own word\n";
+        if (!readInt(&pick) || pick < 1 || pick > 2) {
+            cout << "Invalid Input!\n";
+            continue;
+        }
+        break;
+    }
+    if (pick == 1) 
+        computer_guess(read_arr[rand() % word_count]);
+    else           
+        computer_guess(SecretWord());
+    Sleep(500);
+    char again;
+    cout<<"Do you want play our cool game again? (Y/N): ";
+    cin>>again;
+    if (again=='Y'||again=='y')
+    {
+       goto hijab; 
+    }
+    else if (again=='N'||again=='n')
+    {
+        cout<<"Think again Do u really wanna quit? (Y/N)";
+        cin>>again;
+        if (again=='Y'||again=='y')
+        {
+            cout<<"BYE!!!!";
+            Sleep(400);
+            exit;
+        }
+        else if (again=='N'||again=='n')
+        {
+            goto hijab;
+        }    
+    }
+}
+    
    }  
 }
