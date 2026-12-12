@@ -10,7 +10,11 @@
 #include<conio.h>
 using namespace std;
 string read_arr[100];
+int played=0;
+int win=0;
+int streak=0;
 int word_count=0;
+int score[10] {};
 bool readInt(int* value);
 void hangman_nothing() {
     cout<<"   +---+"<<endl;
@@ -195,8 +199,8 @@ void SecretWordGuess(string raw) {
         cout << endl;
         cout << "Wrong letters: " << wrongLetters << endl;
         if (choice == 1) {
-            secret:
             cout << "Enter ONE letter = ";
+            secret:
             string s;
             cin >> s;
              if(s=="?") {
@@ -214,8 +218,7 @@ void SecretWordGuess(string raw) {
                  goto secret;
                 }
             }
-            
-          else if (s.length() != 1 || !isalpha((unsigned char)s[0])) {
+            if (s.length() != 1 || !isalpha((unsigned char)s[0])) {
                 cout << "Enter exactly one letter!\n";
                 continue;
             }
@@ -252,9 +255,22 @@ void SecretWordGuess(string raw) {
             }
         }
         PrintHangman(wrong);
-        if (shown == word) { cout << "You Won!!!\n"; break; }
-        if (wrong >= 6) { cout << "You Lose!!! Word was: " << word << endl; break; }
+        if (shown == word) {
+            cout << "You Won!!!\n";
+            score[win]=(10*n)+(20*6-wrong);
+            played++;
+            streak++;
+            win++;
+            break; 
+        }
+        if (wrong >= 6) { 
+            cout << "You Lose!!! Word was: " << word << endl;
+            streak=0; 
+            played++;
+            break; 
+        }
     }
+    return;
 }
 void letter_guess() {
     string raw = read_arr[rand() % word_count];
@@ -263,8 +279,11 @@ void letter_guess() {
         if (isalpha((unsigned char)raw[i]))
             word += (char)toupper((unsigned char)raw[i]);
     int n = word.length();
-    string shown(n, '_');
-    string used = "", wrongLetters = "";
+    string shown = "";
+    for (int i = 0; i < n; i++) {
+    shown += '_';
+    }
+    string used , wrongLetters;
     int wrong = 0;
     int choice;
     while (true) {
@@ -314,9 +333,11 @@ void letter_guess() {
             bool hit = false;
             for (int i = 0; i < n; i++)
                 if (word[i] == ch) { 
-                    shown[i] = ch; hit = true; 
+                    shown[i] = ch; 
+                    hit = true;
                 }
-            if (hit) cout << "Correct Guess!!\n";
+            if (hit) 
+                cout << "Correct Guess!!\n";
             else {
                 cout << "Wrong Guess!!\n";
                 wrong++;
@@ -338,11 +359,21 @@ void letter_guess() {
             }
         }
         PrintHangman(wrong);
-        if (shown == word) { cout << "You Won!!!\n"; break; }
-        if (wrong >= 6) { cout << "You Lose!!! Word was: " << word << endl; break; }
+        if (shown == word) { 
+            cout << "You Won!!!\n";
+            score[win]=(10*n)+(20*(6-wrong));
+            played++;
+            win++;
+            break; 
+        }
+        if (wrong >= 6) { 
+            cout << "You Lose!!! Word was: " << word << endl;
+            played++; 
+            break;  
+        }
     }
+    return;
 }
-
 bool readInt(int* value) {
     if (!(cin >> *value)) {
         cin.clear();
@@ -430,7 +461,9 @@ void read_catagory(int c) {
     word_count=count;
     read.close();
 }
+
 int main() {
+    hijab:
     int catagory;
     srand(time(0));
     int choice;
@@ -453,7 +486,9 @@ int main() {
     cout<<"Invalid Input!\n";
     continue;
    }
-    else break;}
+    else 
+    break;
+    }
    switch (choice)
    {
    case 1:
@@ -465,6 +500,30 @@ int main() {
         break;
     }
     letter_guess();
+    cout<<"\nPress any key to continue\n";
+    getch();
+    char again;
+    cout<<"Do you want play our cool game again? (Y/N): ";
+    cin>>again;
+    if (again=='Y'||again=='y')
+    {
+       goto hijab; 
+    }
+    else if (again=='N'||again=='n')
+    {
+        cout<<"Think again Do u really wanna quit? (Y/N)";
+        cin>>again;
+        if (again=='Y'||again=='y')
+        {
+            cout<<"BYE!!!!";
+            Sleep(400);
+            return 0;
+        }
+        else if (again=='N'||again=='n')
+        {
+            goto hijab;
+        }    
+    }
     break;
    case 2:{
     cout<<"===========================Catagories===========================\n";
@@ -494,11 +553,59 @@ int main() {
         break;
     }
     letter_guess();
+    cout<<"\nPress any key to continue\n";
+    getch();
+    char again;
+    cout<<"Do you want play our cool game again? (Y/N): ";
+    cin>>again;
+    if (again=='Y'||again=='y')
+    {
+       goto hijab; 
+    }
+    else if (again=='N'||again=='n')
+    {
+        cout<<"Think again Do u really wanna quit? (Y/N)";
+        cin>>again;
+        if (again=='Y'||again=='y')
+        {
+            cout<<"BYE!!!!";
+            Sleep(400);
+            return 0;
+        }
+        else if (again=='N'||again=='n')
+        {
+            goto hijab;
+        }    
+    }
     break;
     }
     case 3: {
         string secret=SecretWord();
         SecretWordGuess(secret);
+        cout<<"\nPress any key to continue\n";
+        getch();
+        char again;
+        cout<<"Do you want play our cool game again? (Y/N): ";
+        cin>>again;
+        if (again=='Y'||again=='y')
+        {
+        goto hijab; 
+        }
+        else if (again=='N'||again=='n')
+        {
+            cout<<"Think again Do u really wanna quit? (Y/N)";
+            cin>>again;
+            if (again=='Y'||again=='y')
+            {
+                cout<<"BYE!!!!";
+                Sleep(400);
+                return 0;
+            }
+            else if (again=='N'||again=='n')
+            {
+                goto hijab;
+            }    
+        }
         break;
     }
    }  
