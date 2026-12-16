@@ -7,6 +7,22 @@
 #include <cstdlib>
 #include<cctype>
 #include<conio.h>
+// #define BLACK        0
+// #define BLUE         1
+// #define GREEN        2
+// #define CYAN         3
+// #define RED          4
+// #define MAGENTA      5
+// #define BROWN        6
+// #define LIGHTGRAY    7
+// #define DARKGRAY     8
+// #define LIGHTBLUE    9
+// #define LIGHTGREEN   10
+// #define LIGHTCYAN    11
+// #define LIGHTRED     12
+// #define LIGHTMAGENTA 13
+// #define YELLOW       14
+// #define WHITE        15
 using namespace std;
 string read_arr[100];
 int played=0;
@@ -14,6 +30,10 @@ int win=0;
 int streak=0;
 int word_count=0;
 int score[10] {};
+void SetClr(int tcl, int bcl)
+{
+    SetConsoleTextAttribute(GetStdHandle(STD_OUTPUT_HANDLE), (tcl + (bcl * 16)));
+}
 void saveGame() {
     ofstream write("saveFile.txt");
     write<<played<<endl;
@@ -58,6 +78,7 @@ void ShowStats() {
 }
 bool readInt(int* value);
 void hangman_nothing() {
+     SetClr(2,8);
     cout<<"   +---+"<<endl;
     cout<<"   |   |"<<endl;
     cout<<"       |"<<endl;
@@ -67,8 +88,10 @@ void hangman_nothing() {
     cout<<"--------- "<<endl;
     cout<<"--------- "<<endl;
     cout<<endl;
+     SetClr(15,8);
 }
 void hangman_head() {
+     SetClr(14,8);
     cout<<"   +---+"<<endl;
     cout<<"   |   |"<<endl;
     cout<<"   O   |"<<endl;
@@ -77,9 +100,11 @@ void hangman_head() {
     cout<<"       |"<<endl;
     cout<<"--------- "<<endl; 
     cout<<"--------- "<<endl; 
-    cout<<endl;     
+    cout<<endl;
+     SetClr(15,8);     
 }
 void hangman_body() {
+     SetClr(14,8);
     cout<<"    +---+"<<endl;
     cout<<"    |   |"<<endl;
     cout<<"    O   |"<<endl;
@@ -89,9 +114,11 @@ void hangman_body() {
     cout<<" --------- "<<endl; 
     cout<<" --------- "<<endl; 
     cout<<endl;
+     SetClr(15,8);
     
 }
 void hangman_right_hand() {
+      SetClr(14,8);
     cout<<"    +---+"<<endl;
     cout<<"    |   |"<<endl;
     cout<<"    O   |"<<endl;
@@ -101,8 +128,10 @@ void hangman_right_hand() {
     cout<<" --------- "<<endl; 
     cout<<" --------- "<<endl;      
     cout<<endl;
+     SetClr(15,8);
 }
 void hangman_left_hand() {
+      SetClr(14,8);
     cout<<"   +---+ "<<endl;
     cout<<"   |   |"<<endl;
     cout<<"   O   |"<<endl;
@@ -111,10 +140,11 @@ void hangman_left_hand() {
     cout<<"       |"<<endl;
     cout<<"--------- "<<endl; 
     cout<<"--------- "<<endl;
-    cout<<endl;      
-
+    cout<<endl;
+     SetClr(15,8);      
 }
 void hangman_right_leg() {
+     SetClr(4,8);
     cout<<"   +---+"<<endl;
     cout<<"   |   |"<<endl;
     cout<<"   O   |"<<endl;
@@ -123,9 +153,23 @@ void hangman_right_leg() {
     cout<<"    \\  |"<<endl;
     cout<<"--------- "<<endl; 
     cout<<"--------- "<<endl; 
-    cout<<endl;     
+    cout<<endl;   
+     SetClr(15,8);     
 }
 void hangman_left_leg() {
+     SetClr(4,8);
+    cout<<"   +---+"<<endl;
+    cout<<"   |   |"<<endl;
+    cout<<"   O   |"<<endl;
+    cout<<"  /|\\  |" <<endl;
+    cout<<"   |   |"<<endl;
+    cout<<"  / \\  |"<<endl;
+    cout<<"--------- "<<endl; 
+    cout<<"--------- "<<endl; 
+    cout<<endl;  
+     SetClr(15,8);
+}
+void hangman_complete() {
     cout<<"   +---+"<<endl;
     cout<<"   |   |"<<endl;
     cout<<"   O   |"<<endl;
@@ -206,7 +250,7 @@ bool hintGame(string &show,string word, int length){
           }
      }
      if(a==1){
-       // cout<<"No hint at this moment!!"<<endl;
+       // cout<<No hint at this moment!!"<<endl;
         return false;
      }
      else{
@@ -274,12 +318,18 @@ void SecretWordGuess(string raw) {
                 if (word[i] == ch) { 
                     shown[i] = ch; hit = true; 
                 }
-            if (hit) cout << "Correct Guess!!\n";
+            if (hit){
+             SetClr(10,8);
+             cout << "Correct Guess!!\n";
+             SetClr(15,8);}
             else {
+                SetClr(4,8);
                 cout << "Wrong Guess!!\n";
+                SetClr(15,8);
                 wrong++;
                 wrongLetters += ch;
                 wrongLetters += ' ';
+                
             }
         }
         else {
@@ -297,7 +347,9 @@ void SecretWordGuess(string raw) {
         }
         PrintHangman(wrong);
         if (shown == word) {
+            SetClr(10,8);
             cout << "You Won!!!\n";
+            SetClr(15,8);
             score[win]=(10*n)+(20*(6-wrong));
             played++;
             streak++;
@@ -305,7 +357,9 @@ void SecretWordGuess(string raw) {
             break; 
         }
         if (wrong >= 6) { 
+            SetClr(4,8);
             cout << "You Lose!!! Word was: " << word << endl;
+            SetClr(15,8);
             streak=0; 
             played++;
             break; 
@@ -378,10 +432,15 @@ void letter_guess() {
                     shown[i] = ch; 
                     hit = true;
                 }
-            if (hit) 
+            if (hit) {
+                 SetClr(10,8);
                 cout << "Correct Guess!!\n";
+                SetClr(15,8);
+            }
             else {
+                 SetClr(4,8);
                 cout << "Wrong Guess!!\n";
+                SetClr(15,8);
                 wrong++;
                 wrongLetters += ch;
                 wrongLetters += ' ';
@@ -402,14 +461,18 @@ void letter_guess() {
         }
         PrintHangman(wrong);
         if (shown == word) { 
+            SetClr(10,8);
             cout << "You Won!!!\n";
+            SetClr(15,8);
             score[win]=(10*n)+(20*(6-wrong));
             played++;
             win++;
             break; 
         }
         if (wrong >= 6) { 
+            SetClr(4,8);
             cout << "You Lose!!! Word was: " << word << endl;
+            SetClr(15,8);
             played++; 
             break;  
         }
@@ -582,7 +645,7 @@ int main() {
     Sleep(400);
     cout<<"\n===========================HANGMAN===========================\n";
     Sleep(400);
-    hangman_left_leg();
+    hangman_complete();
     Sleep(400);
    cout<<"=============================MENU=============================\n";
    Sleep(400);
@@ -806,5 +869,4 @@ int main() {
     }
 }
     
-   }  
-}
+ }  }
