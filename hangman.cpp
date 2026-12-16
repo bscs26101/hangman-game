@@ -7,22 +7,22 @@
 #include <cstdlib>
 #include<cctype>
 #include<conio.h>
-// #define BLACK        0
-// #define BLUE         1
-// #define GREEN        2
-// #define CYAN         3
-// #define RED          4
-// #define MAGENTA      5
-// #define BROWN        6
-// #define LIGHTGRAY    7
-// #define DARKGRAY     8
-// #define LIGHTBLUE    9
-// #define LIGHTGREEN   10
-// #define LIGHTCYAN    11
-// #define LIGHTRED     12
-// #define LIGHTMAGENTA 13
-// #define YELLOW       14
-// #define WHITE        15
+#define BLACK        0
+#define BLUE         1
+#define GREEN        2
+#define CYAN         3
+#define RED          4
+#define MAGENTA      5
+#define BROWN        6
+#define LIGHTGRAY    7
+#define DARKGRAY     8
+#define LIGHTBLUE    9
+#define LIGHTGREEN   10
+#define LIGHTCYAN    11
+#define LIGHTRED     12
+#define LIGHTMAGENTA 13
+#define YELLOW       14
+#define WHITE        15
 using namespace std;
 string read_arr[100];
 int played=0;
@@ -30,6 +30,26 @@ int win=0;
 int streak=0;
 int word_count=0;
 int score[10] {};
+bool hintGame(string &show,string word, int length){
+    int a = 0;
+    int num;
+    int index[8]={};
+     for(int i=0;i<length;i++){
+          if(show[i]=='_'){
+             index[a]=i;
+             a++;
+          }
+     }
+     if(a==1){
+       // cout<<"No hint at this moment!!"<<endl;
+        return false;
+     }
+     else{
+        num = index[rand()%a];
+        show[num]=word[num];
+        return true;
+     } 
+}
 void SetClr(int tcl, int bcl)
 {
     SetConsoleTextAttribute(GetStdHandle(STD_OUTPUT_HANDLE), (tcl + (bcl * 16)));
@@ -78,7 +98,7 @@ void ShowStats() {
 }
 bool readInt(int* value);
 void hangman_nothing() {
-     SetClr(2,8);
+    SetClr(2,8);
     cout<<"   +---+"<<endl;
     cout<<"   |   |"<<endl;
     cout<<"       |"<<endl;
@@ -88,10 +108,10 @@ void hangman_nothing() {
     cout<<"--------- "<<endl;
     cout<<"--------- "<<endl;
     cout<<endl;
-     SetClr(15,8);
+    SetClr(15,8);
 }
 void hangman_head() {
-     SetClr(14,8);
+    SetClr(14,8);
     cout<<"   +---+"<<endl;
     cout<<"   |   |"<<endl;
     cout<<"   O   |"<<endl;
@@ -101,10 +121,10 @@ void hangman_head() {
     cout<<"--------- "<<endl; 
     cout<<"--------- "<<endl; 
     cout<<endl;
-     SetClr(15,8);     
+    SetClr(15,8);     
 }
 void hangman_body() {
-     SetClr(14,8);
+    SetClr(14,8);
     cout<<"    +---+"<<endl;
     cout<<"    |   |"<<endl;
     cout<<"    O   |"<<endl;
@@ -114,11 +134,10 @@ void hangman_body() {
     cout<<" --------- "<<endl; 
     cout<<" --------- "<<endl; 
     cout<<endl;
-     SetClr(15,8);
-    
+    SetClr(15,8);
 }
 void hangman_right_hand() {
-      SetClr(14,8);
+    SetClr(14,8);
     cout<<"    +---+"<<endl;
     cout<<"    |   |"<<endl;
     cout<<"    O   |"<<endl;
@@ -128,10 +147,10 @@ void hangman_right_hand() {
     cout<<" --------- "<<endl; 
     cout<<" --------- "<<endl;      
     cout<<endl;
-     SetClr(15,8);
+    SetClr(15,8);
 }
 void hangman_left_hand() {
-      SetClr(14,8);
+    SetClr(14,8);
     cout<<"   +---+ "<<endl;
     cout<<"   |   |"<<endl;
     cout<<"   O   |"<<endl;
@@ -141,10 +160,10 @@ void hangman_left_hand() {
     cout<<"--------- "<<endl; 
     cout<<"--------- "<<endl;
     cout<<endl;
-     SetClr(15,8);      
+    SetClr(15,8);      
 }
 void hangman_right_leg() {
-     SetClr(4,8);
+    SetClr(4,8);
     cout<<"   +---+"<<endl;
     cout<<"   |   |"<<endl;
     cout<<"   O   |"<<endl;
@@ -154,10 +173,10 @@ void hangman_right_leg() {
     cout<<"--------- "<<endl; 
     cout<<"--------- "<<endl; 
     cout<<endl;   
-     SetClr(15,8);     
+    SetClr(15,8);  
 }
 void hangman_left_leg() {
-     SetClr(4,8);
+    SetClr(4,8);
     cout<<"   +---+"<<endl;
     cout<<"   |   |"<<endl;
     cout<<"   O   |"<<endl;
@@ -167,7 +186,7 @@ void hangman_left_leg() {
     cout<<"--------- "<<endl; 
     cout<<"--------- "<<endl; 
     cout<<endl;  
-     SetClr(15,8);
+    SetClr(15,8);
 }
 void hangman_complete() {
     cout<<"   +---+"<<endl;
@@ -239,26 +258,6 @@ string SecretWord() {
     }
     return word;
 }
-bool hintGame(string &show,string word, int length){
-    int a = 0;
-    int num;
-    int index[8]={};
-     for(int i=0;i<length;i++){
-          if(show[i]=='_'){
-             index[a]=i;
-             a++;
-          }
-     }
-     if(a==1){
-       // cout<<No hint at this moment!!"<<endl;
-        return false;
-     }
-     else{
-        num = index[rand()%a];
-        show[num]=word[num];
-        return true;
-     } 
-}
 void SecretWordGuess(string raw) {
     string word = "";
     for (int i = 0; i < (int)raw.length(); i++)
@@ -319,9 +318,9 @@ void SecretWordGuess(string raw) {
                     shown[i] = ch; hit = true; 
                 }
             if (hit){
-             SetClr(10,8);
-             cout << "Correct Guess!!\n";
-             SetClr(15,8);}
+                SetClr(10,8);
+                 cout << "Correct Guess!!\n";
+                 SetClr(15,8);}
             else {
                 SetClr(4,8);
                 cout << "Wrong Guess!!\n";
@@ -329,7 +328,6 @@ void SecretWordGuess(string raw) {
                 wrong++;
                 wrongLetters += ch;
                 wrongLetters += ' ';
-                
             }
         }
         else {
@@ -349,8 +347,8 @@ void SecretWordGuess(string raw) {
         if (shown == word) {
             SetClr(10,8);
             cout << "You Won!!!\n";
-            SetClr(15,8);
             score[win]=(10*n)+(20*(6-wrong));
+            SetClr(15,8);
             played++;
             streak++;
             win++;
@@ -432,15 +430,14 @@ void letter_guess() {
                     shown[i] = ch; 
                     hit = true;
                 }
-            if (hit) {
-                 SetClr(10,8);
+            if (hit){ 
+                   SetClr(10,8);
                 cout << "Correct Guess!!\n";
-                SetClr(15,8);
-            }
+                   SetClr(15,8);}
             else {
-                 SetClr(4,8);
+                   SetClr(4,8);
                 cout << "Wrong Guess!!\n";
-                SetClr(15,8);
+                   SetClr(15,8);
                 wrong++;
                 wrongLetters += ch;
                 wrongLetters += ' ';
@@ -454,25 +451,27 @@ void letter_guess() {
                 s[i] = (char)toupper((unsigned char)s[i]);
             if (s == word) shown = word;
             else {
+                   SetClr(4,8);
                 cout << "Incorrect word! (-2)\n";
+                   SetClr(15,8);
                 wrong += 2;
                 if (wrong > 6) wrong = 6;
             }
         }
         PrintHangman(wrong);
         if (shown == word) { 
-            SetClr(10,8);
+               SetClr(10,8);
             cout << "You Won!!!\n";
-            SetClr(15,8);
+               SetClr(15,8);
             score[win]=(10*n)+(20*(6-wrong));
             played++;
             win++;
             break; 
         }
-        if (wrong >= 6) { 
-            SetClr(4,8);
+        if (wrong >= 6) {
+             SetClr(4,8);
             cout << "You Lose!!! Word was: " << word << endl;
-            SetClr(15,8);
+               SetClr(15,8);
             played++; 
             break;  
         }
@@ -576,15 +575,19 @@ void computer_guess(string raw) {
     }
     int n = secret.length();
     if (n == 0) { cout << "Word has no letters!\n"; return; }
+
+    // 2. copy only the words of the same length
     string cand[100];
     int cand_count = 0;
     for (int i = 0; i < word_count; i++)
         if ((int)read_arr[i].length() == n)
             cand[cand_count++] = read_arr[i];
+
     string shown = "";
     for (int i = 0; i < n; i++) shown += '_';
     bool guessed[26] = {};
     int wrong = 0;
+
     PrintHangman(0);
     while (true) {
         cout << "\nWords still possible: " << cand_count << endl;
@@ -592,6 +595,8 @@ void computer_guess(string raw) {
             cout << "Your word is not in my list!\n";
             break;
         }
+
+        // 3. count in how many words each letter appears
         int freq[26] = {};
         for (int i = 0; i < cand_count; i++) {
             bool seen[26] = {};
@@ -600,20 +605,26 @@ void computer_guess(string raw) {
                 if (!seen[k]) { seen[k] = true; freq[k]++; }
             }
         }
+
+        // 4. pick the most common letter not guessed yet
         int best = -1;
         for (int k = 0; k < 26; k++)
             if (!guessed[k] && freq[k] > 0 && (best == -1 || freq[k] > freq[best]))
-                best = k;      
+                best = k;      // ">" keeps the first letter on a tie (A before B)
         if (best == -1) break;
 
         char ch = (char)('A' + best);
         guessed[best] = true;
         cout << "Computer guesses: " << ch << endl;
+
+        // 5. the secret word answers (the computer never looks at it otherwise)
         bool hit = false;
         for (int i = 0; i < n; i++)
             if (secret[i] == ch) { shown[i] = ch; hit = true; }
         if (hit) cout << "Correct!\n";
         else { cout << "Wrong!\n"; wrong++; }
+
+        // 6. throw away words that cannot be the answer
         int keep = 0;
         for (int i = 0; i < cand_count; i++) {
             bool ok = true;
@@ -630,15 +641,16 @@ void computer_guess(string raw) {
         PrintHangman(wrong);
         cout << " ";
         for (int i = 0; i < n; i++) cout << shown[i] << " ";
-        Sleep(800);
         cout << endl;
+
         if (shown == secret) { cout << "Computer won!!!\n"; break; }
         if (wrong >= 6) { cout << "Computer lost! Word was: " << secret << endl; break; }
     }
 }
-
 int main() {
     hijab:
+    SetClr(15,8);
+    system("cls");
     int catagory;
     srand(time(0));
     int choice;
@@ -656,9 +668,7 @@ int main() {
    cout<<"3. Play with your friend\n";
    Sleep(400);
    cout<<"4. Show Stats\n";
-   Sleep(400);
    cout<<"5. Computer Guesser\n";
-   Sleep(400); 
    while(true){
    cout<<"Enter Your Choice = ";
    if (!readInt(&choice) || choice < 1 || choice > 5) {
@@ -679,8 +689,8 @@ int main() {
         break;
     }
     letter_guess();
-    cout<<"\nPress any key to continue\n";
-    getch();
+    Sleep(500);
+    // system("cls");
     char again;
     cout<<"Do you want play our cool game again? (Y/N): ";
     cin>>again;
@@ -696,7 +706,7 @@ int main() {
         {
             cout<<"BYE!!!!";
             Sleep(400);
-            return 0;
+            exit;
         }
         else if (again=='N'||again=='n')
         {
@@ -732,8 +742,8 @@ int main() {
         break;
     }
     letter_guess();
-    cout<<"\nPress any key to continue\n";
-    getch();
+    Sleep(500);
+    // system("cls");
     char again;
     cout<<"Do you want play our cool game again? (Y/N): ";
     cin>>again;
@@ -749,7 +759,7 @@ int main() {
         {
             cout<<"BYE!!!!";
             Sleep(400);
-            return 0;
+            exit;
         }
         else if (again=='N'||again=='n')
         {
@@ -761,37 +771,8 @@ int main() {
     case 3: {
         string secret=SecretWord();
         SecretWordGuess(secret);
-        cout<<"\nPress any key to continue\n";
-        getch();
-        char again;
-        cout<<"Do you want play our cool game again? (Y/N): ";
-        cin>>again;
-        if (again=='Y'||again=='y')
-        {
-        goto hijab; 
-        }
-        else if (again=='N'||again=='n')
-        {
-            cout<<"Think again Do u really wanna quit? (Y/N)";
-            cin>>again;
-            if (again=='Y'||again=='y')
-            {
-                cout<<"BYE!!!!";
-                Sleep(400);
-                return 0;
-            }
-            else if (again=='N'||again=='n')
-            {
-                goto hijab;
-            }    
-        }
-        break;
-    }
-    case 4: {
-        ShowStats();
         Sleep(500);
-        cout<<"\nPress any key to continue\n";
-        getch();
+    // system("cls");
     char again;
     cout<<"Do you want play our cool game again? (Y/N): ";
     cin>>again;
@@ -816,7 +797,35 @@ int main() {
     }
         break;
     }
-        case 5: {
+    case 4: {
+        ShowStats();
+        Sleep(500);
+    system("cls");
+    char again;
+    cout<<"Do you want play our cool game again? (Y/N): ";
+    cin>>again;
+    if (again=='Y'||again=='y')
+    {
+       goto hijab; 
+    }
+    else if (again=='N'||again=='n')
+    {
+        cout<<"Think again Do u really wanna quit? (Y/N)";
+        cin>>again;
+        if (again=='Y'||again=='y')
+        {
+            cout<<"BYE!!!!";
+            Sleep(400);
+            exit;
+        }
+        else if (again=='N'||again=='n')
+        {
+            goto hijab;
+        }    
+    }
+        break;
+    }
+    case 5: {
     cout << "1.Food \n2.Animals \n3.Transportation \n4.Color \n5.Plants\n";
     while (true) {
         cout << "Choose category = ";
@@ -845,6 +854,7 @@ int main() {
     else           
         computer_guess(SecretWord());
     Sleep(500);
+    system("cls");
     char again;
     cout<<"Do you want play our cool game again? (Y/N): ";
     cin>>again;
@@ -868,5 +878,5 @@ int main() {
         }    
     }
 }
-    
- }  }
+   }  
+}
